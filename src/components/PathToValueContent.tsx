@@ -1,304 +1,151 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Image from "next/image";
+import Link from "next/link";
 import PtvFrameworkVisual from "./PtvFrameworkVisual";
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+import ToolsShell from "./tools/ToolsShell";
+import ContextDrawing from "./tools/ContextDrawing";
+import { ToolFigure } from "./tools/drawings";
 
 const layers = [
   {
-    name: "Direct the Investment",
-    elements: ["Strategic Intent & Funding Logic", "Portfolio Flow & Shaping", "Demand Management Discipline"],
-    colour: "#E8632B",
+    name: "Direct the investment",
+    elements: ["Strategic intent and funding logic", "Portfolio flow and shaping", "Demand management"],
   },
   {
-    name: "Equip the Teams",
-    elements: ["Product & Initiative Clarity", "Team Design & Ownership", "Delivery Rhythm & Cadence"],
-    colour: "#d4880f",
+    name: "Equip the teams",
+    elements: ["Product and initiative clarity", "Team design and ownership", "Delivery rhythm and cadence"],
   },
   {
-    name: "Enable the System",
-    elements: ["Governance & Decision Rights", "Economic Flow & Lead Time", "Dependency Management", "Technical Health"],
-    colour: "#2e86ab",
+    name: "Enable the system",
+    elements: [
+      "Governance and decision rights",
+      "Economic flow and lead time",
+      "Dependency management",
+      "Technical health",
+    ],
   },
   {
-    name: "Sustain and Evolve",
-    elements: ["Feedback Loops & Learning", "Adaptive System Maturity", "Adoption & Value Realisation"],
-    colour: "#27ae60",
+    name: "Sustain and evolve",
+    elements: ["Feedback loops and learning", "Adaptive system maturity", "Adoption and value realisation"],
   },
 ];
 
-const differentiators = [
-  {
-    title: "Context changes everything",
-    desc: "A mining enterprise and a SaaS startup need fundamentally different priorities. Our model adjusts for delivery model, scale, uncertainty, regulatory burden, and industry sector — because generic maturity assessments waste money.",
-  },
-  {
-    title: "Not all gaps are equal",
-    desc: "Most frameworks show you a radar chart and say \"close the gaps.\" We weight each gap by how much it actually impacts value delivery in your specific context. You get a ranked priority list, not a wall of recommendations.",
-  },
-  {
-    title: "Evidence, not opinion",
-    desc: "Scoring is grounded in research from DORA, Standish CHAOS, Pendo, McKinsey, Prosci, and Reinertsen — cross-referenced with 20+ years of hands-on delivery leadership across enterprise technology programs.",
-  },
-  {
-    title: "Phased, realistic targets",
-    desc: "We don't tell you to \"get to 10/10 on everything.\" Recommended targets are phased across three horizons, calibrated to your strategic priority — whether that's speed-to-value, cost reduction, or a balanced approach.",
-  },
-];
+const row = "mx-auto grid max-w-6xl gap-x-16 gap-y-10 border-t-2 border-ink pt-6 lg:grid-cols-[2fr_3fr]";
+const heading = "tool-heading text-2xl md:text-3xl";
+const body = "mt-4 text-lg leading-relaxed text-quiet";
 
 export default function PathToValueContent() {
   return (
-    <div className="bg-[#1a1a1a] text-white">
-      {/* Hero */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeIn}>
-            <p className="text-[#E8632B] text-sm font-semibold tracking-widest uppercase mb-4">
-              Delivery Diagnostic
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              Path to Value
-            </h1>
-            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
-              Your delivery system is a chain of interconnected capabilities — from investment logic to value realisation. We help you identify which parts of that chain matter most in your context, so you invest where it counts.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="#how-it-works"
-                className="px-8 py-3 bg-[#E8632B] text-white rounded font-semibold hover:bg-[#c5521f] transition-colors"
-              >
-                How It Works
-              </a>
-              <a
-                href="#contact"
-                className="px-8 py-3 border border-white/40 text-white rounded font-semibold hover:border-[#E8632B] hover:text-[#E8632B] transition-colors"
-              >
-                Book a Session
+    <ToolsShell>
+      <section className="px-6 pb-20 pt-28 md:pb-28 md:pt-36">
+        <div className="mx-auto max-w-6xl">
+          <Link href="/frameworks" className="tool-link text-sm text-quiet">
+            All tools
+          </Link>
+          <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[2fr_3fr]">
+            <div>
+              <h1 className="tool-heading text-4xl md:text-5xl">Path to Value</h1>
+              <p className="mt-6 text-lg leading-relaxed text-quiet">
+                Most assessments hand you a list of gaps and tell you to close them all. Path to Value works out which
+                ones matter in your situation, so you know where to start and what can wait.
+              </p>
+              <a href="#contact" className="tool-link mt-8 inline-block font-semibold">
+                Ask about a session
               </a>
             </div>
-          </motion.div>
+            <ToolFigure slug="path-to-value" animate />
+          </div>
         </div>
       </section>
 
-      {/* Problem statement */}
-      <section className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <h2 className="text-3xl font-bold mb-8 text-center">The Problem with Maturity Assessments</h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="p-6 bg-white/5 rounded-lg border border-white/10">
-                <p className="text-[#E8632B] font-semibold mb-2">What most consultants do</p>
-                <ul className="text-white/60 space-y-2 text-sm leading-relaxed">
-                  <li>• Measure current state across every dimension</li>
-                  <li>• Produce a radar chart showing gaps</li>
-                  <li>• Recommend closing all gaps equally</li>
-                  <li>• Generic playbook regardless of context</li>
-                  <li>• No prioritisation, no phasing, no sequencing</li>
-                </ul>
-              </div>
-              <div className="p-6 bg-[#E8632B]/10 rounded-lg border border-[#E8632B]/30">
-                <p className="text-[#E8632B] font-semibold mb-2">What we do differently</p>
-                <ul className="text-white/80 space-y-2 text-sm leading-relaxed">
-                  <li>• Assess current capability at the practice level</li>
-                  <li>• Weight every gap by context-specific impact</li>
-                  <li>• Rank priorities by what actually moves value</li>
-                  <li>• Generate phased targets across 3 horizons</li>
-                  <li>• Tell you where to start and what to defer</li>
-                </ul>
-              </div>
+      <section className="px-6 pb-20 md:pb-28">
+        <div className={row}>
+          <div>
+            <h2 className={heading}>What it looks at</h2>
+            <p className={body}>
+              Thirteen elements in four layers. Every delivery system has them. What changes is which ones matter most
+              right now.
+            </p>
+            <div className="mt-10 max-w-md">
+              <PtvFrameworkVisual />
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Framework overview */}
-      <section id="how-it-works" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <p className="text-[#E8632B] text-sm font-semibold tracking-widest uppercase mb-4 text-center">
-              The Framework
-            </p>
-            <h2 className="text-3xl font-bold mb-4 text-center">
-              13 Elements Across 4 Layers
-            </h2>
-            <p className="text-white/60 text-center max-w-2xl mx-auto mb-12">
-              Every delivery system comprises these interconnected capabilities. The question isn&apos;t whether they exist, but which ones matter most for your organisation right now.
-            </p>
-
-            <div className="flex flex-col md:flex-row gap-8 items-center">
-              {/* Layers list */}
-              <div className="w-full md:w-1/2 space-y-6">
-                {layers.map((layer, i) => (
-                  <div key={i} className="flex gap-4 items-start">
-                    <div
-                      className="w-1 rounded-full self-stretch flex-shrink-0"
-                      style={{ backgroundColor: layer.colour }}
-                    />
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2" style={{ color: layer.colour }}>
-                        {layer.name}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {layer.elements.map((el) => (
-                          <span
-                            key={el}
-                            className="text-xs px-3 py-1 rounded border text-white/70"
-                            style={{ borderColor: `${layer.colour}40` }}
-                          >
-                            {el}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Animated visual */}
-              <div className="w-full md:w-1/2">
-                <PtvFrameworkVisual />
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How it works - steps */}
-      <section className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <p className="text-[#E8632B] text-sm font-semibold tracking-widest uppercase mb-4 text-center">
-              The Process
-            </p>
-            <h2 className="text-3xl font-bold mb-12 text-center">
-              From Assessment to Action Plan
-            </h2>
-
-            <div className="space-y-12">
-              {[
-                {
-                  step: "1",
-                  title: "Describe Your Situation",
-                  desc: "We configure the model for your delivery model, scale, industry, uncertainty level, and regulatory environment. Then we assess your current capability at the practice level — 68 individual practices across 13 elements.",
-                  screenshots: ["/images/ptv-context.webp", "/images/ptv-assessment.webp"],
-                  alts: ["Context configuration — tailor the model to your organisation", "Practice-level capability assessment across 68 practices"],
-                },
-                {
-                  step: "2",
-                  title: "See What to Prioritise",
-                  desc: "The model weights every gap by how much it impacts value delivery in your specific context. You get a ranked priority list — not a flat radar chart. Adjust your strategic priority (cost reduction vs speed-to-value) and watch priorities shift in real time.",
-                  screenshots: ["/images/ptv-priorities.webp"],
-                  alts: ["Context-weighted priority rankings — where closing gaps delivers the most value"],
-                },
-                {
-                  step: "3",
-                  title: "Get Your Plan",
-                  desc: "Recommended targets are generated for each practice, phased across three horizons. Targets are calibrated to your context and strategic priority — higher-leverage practices get more ambitious targets. You get a clear action plan: where you are, where to aim, and what to work on first.",
-                  screenshots: ["/images/ptv-plan.webp"],
-                  alts: ["Phased improvement plan with targets across three horizons"],
-                },
-              ].map((item) => (
-                <div key={item.step}>
-                  <div className="flex gap-6 items-start mb-6">
-                    <div className="w-10 h-10 rounded-full bg-[#E8632B] text-white flex items-center justify-center font-bold flex-shrink-0">
-                      {item.step}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg mb-1">{item.title}</h3>
-                      <p className="text-white/60 text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                  <div className={`grid gap-4 ${item.screenshots.length > 1 ? 'md:grid-cols-2' : 'md:grid-cols-1'}`}>
-                    {item.screenshots.map((src, i) => (
-                      <div key={i} className="rounded-lg overflow-hidden border border-white/10 shadow-2xl">
-                        <Image
-                          src={src}
-                          alt={item.alts[i]}
-                          width={1400}
-                          height={900}
-                          className="w-full h-auto"
-                        />
-                      </div>
+          </div>
+          <dl className="space-y-8">
+            {layers.map((layer) => (
+              <div key={layer.name}>
+                <dt className="tool-heading text-lg">{layer.name}</dt>
+                <dd>
+                  <ul className="mt-2">
+                    {layer.elements.map((element) => (
+                      <li key={element} className="border-b border-stone py-2.5 text-quiet">
+                        {element}
+                      </li>
                     ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Differentiators */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <h2 className="text-3xl font-bold mb-12 text-center">Why This Is Different</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {differentiators.map((d, i) => (
-                <div key={i} className="p-6 bg-white/5 rounded-lg border border-white/10">
-                  <h3 className="font-semibold text-[#E8632B] mb-2">{d.title}</h3>
-                  <p className="text-white/60 text-sm leading-relaxed">{d.desc}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <h2 className="text-3xl font-bold mb-8">Who This Is For</h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              {[
-                "Portfolio Directors",
-                "PMO Leads",
-                "Delivery Transformation Leads",
-                "CIO / CTO Direct Reports",
-                "Agile Centre of Excellence",
-                "Program Directors",
-              ].map((role) => (
-                <span
-                  key={role}
-                  className="px-5 py-2 bg-white/5 border border-white/10 rounded text-sm text-white/80"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-            <p className="text-white/50 text-sm mt-8 max-w-xl mx-auto">
-              Particularly valuable when you&apos;re leading a delivery transformation, standing up a new portfolio function, or trying to work out where to invest next in your delivery capability.
+      <section className="px-6 pb-20 md:pb-28">
+        <div className={row}>
+          <div>
+            <h2 className={heading}>1. Describe your situation</h2>
+            <p className={body}>
+              A mining company and a software start-up need different things. We set the model up for how you deliver,
+              your scale, sector and regulation, then rate where you are today, practice by practice.
             </p>
-          </motion.div>
+          </div>
+          <figure>
+            <ContextDrawing />
+            <figcaption className="mt-4 text-sm text-quiet">Illustrative example</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* CTA */}
-      <section id="contact" className="py-20 px-6">
-        <div className="max-w-2xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
-            <h2 className="text-3xl font-bold mb-4">Ready to Prioritise What Matters?</h2>
-            <p className="text-white/60 mb-8 leading-relaxed">
-              A Path to Value session takes 90–120 minutes and produces a context-specific prioritised improvement plan your leadership team can act on immediately.
+      <section className="px-6 pb-20 md:pb-28">
+        <div className={row}>
+          <div>
+            <h2 className={heading}>2. See what to prioritise</h2>
+          </div>
+          <p className="text-lg leading-relaxed text-quiet">
+            The model weighs each gap by how much it affects value in your situation, giving the ranking at the top of
+            this page. It draws on published research, including DORA, Prosci and Reinertsen, and on our own years of
+            leading delivery. Change what matters most, such as cost or speed, and the order changes with it.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-6 pb-20 md:pb-28">
+        <div className={row}>
+          <div>
+            <h2 className={heading}>3. Get your plan</h2>
+            <p className={body}>
+              Nobody needs a perfect score on everything. You get realistic targets over three stages, with the work
+              that helps most at the front.
+            </p>
+          </div>
+          <ToolFigure slug="path-to-value-plan" />
+        </div>
+      </section>
+
+      <section id="contact" className="bg-ink px-6 py-20 text-white md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <h2 className="tool-heading text-3xl md:text-4xl">Find out where to start</h2>
+          <div>
+            <p className="max-w-prose text-lg leading-relaxed text-white/75">
+              A session takes 90 to 120 minutes. It suits portfolio and programme directors, PMO leads and anyone
+              setting up a new delivery function or working out what to fix in an existing one.
             </p>
             <a
-              href="mailto:info@xpeditepartners.com.au?subject=Path%20to%20Value%20—%20Enquiry"
-              className="inline-block px-10 py-4 bg-[#E8632B] text-white rounded font-semibold text-lg hover:bg-[#c5521f] transition-colors"
+              href="mailto:info@xpeditepartners.com.au?subject=Path%20to%20Value%20enquiry"
+              className="mt-8 inline-block bg-white px-7 py-3.5 font-semibold text-ink hover:bg-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Get in Touch
+              Email us about a session
             </a>
-            <p className="text-white/30 text-xs mt-4">
-              info@xpeditepartners.com.au
-            </p>
-          </motion.div>
+          </div>
         </div>
       </section>
-    </div>
+    </ToolsShell>
   );
 }

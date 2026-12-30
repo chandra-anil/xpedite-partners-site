@@ -3,13 +3,13 @@ import Footer from "@/components/Footer";
 import ToolsHub from "@/components/tools/ToolsHub";
 
 export const metadata = {
-  title: "Delivery System Frameworks | Xpedite Partners",
+  title: "Delivery System Tools | Xpedite Partners",
   description:
-    "14 proprietary frameworks and diagnostic tools built from 20+ years of delivery leadership. Diagnose, design, build, and sustain delivery excellence.",
+    "Fourteen tools that show what your delivery system needs and what to do first, whether you are setting one up or turning one around.",
   openGraph: {
-    title: "Delivery System Frameworks | Xpedite Partners",
+    title: "Delivery System Tools | Xpedite Partners",
     description:
-      "14 proprietary frameworks and diagnostic tools built from 20+ years of delivery leadership.",
+      "Fourteen tools that show what your delivery system needs and what to do first.",
     url: "https://xpeditepartners.com.au/frameworks",
   },
   alternates: {

@@ -39,9 +39,9 @@ export default function ToolDetailContent({ tool }: { tool: XdsTool }) {
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 border-t-2 border-ink pt-6 lg:grid-cols-[2fr_3fr]">
           <h2 className="tool-heading text-2xl md:text-3xl">How a session runs</h2>
           <ol className="space-y-8">
-            {tool.howItWorks.map((item) => (
-              <li key={item.step} className="grid grid-cols-[2rem_1fr]">
-                <span className="tool-heading text-lg">{item.step}</span>
+            {tool.howItWorks.map((item, i) => (
+              <li key={item.title} className="grid grid-cols-[2rem_1fr]">
+                <span className="tool-heading text-lg">{i + 1}</span>
                 <div>
                   <h3 className="tool-heading text-lg">{item.title}</h3>
                   <p className="mt-1 leading-relaxed text-quiet">{item.description}</p>
@@ -70,7 +70,7 @@ export default function ToolDetailContent({ tool }: { tool: XdsTool }) {
 
       <section id="contact" className="bg-ink px-6 py-20 text-white md:py-28">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <h2 className="tool-heading text-3xl md:text-4xl">See what it finds in yours</h2>
+          <h2 className="tool-heading text-3xl md:text-4xl">See what it finds in your organisation</h2>
           <div>
             <p className="max-w-prose text-lg leading-relaxed text-white/75">
               An experienced delivery consultant sets the tool up for your situation, runs the session with you and

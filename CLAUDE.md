@@ -5,7 +5,7 @@ GitHub: `chandra-anil/xpedite-partners-site` (**public** — never commit secret
 Default branch is **`master`** (not `main`): wherever `~/code/CLAUDE.md` or the `ship` skill says `main`, read `master`.
 
 Read `ONBOARDING.md` before changing content: it holds the hard rules (Australian English, no links to the
-real XDS tools at `magic.xpeditepartners.com.au`, screenshots show results views, no weak numeric claims,
+real XDS tools at `magic.xpeditepartners.com.au`, tools are shown as drawings, not screenshots, no weak numeric claims,
 all images self-hosted in `public/images/`). `XP handover.md` has per-component detail.
 
 ## Local
