@@ -27,7 +27,7 @@ export const drawings: Record<string, { Drawing: ComponentType; finding: string 
   },
   "vendor-map": {
     Drawing: VendorDrawing,
-    finding: "Every vendor is meeting its contract, and two handovers belong to nobody.",
+    finding: "Two of the four handovers between vendors belong to nobody.",
   },
   "path-to-value": {
     Drawing: PriorityDrawing,
@@ -47,11 +47,11 @@ export const drawings: Record<string, { Drawing: ComponentType; finding: string 
   },
   demand: {
     Drawing: DemandDrawing,
-    finding: "There is room for nine of these twenty-four requests. Today they all get a yes.",
+    finding: "Once the testing queue clears, there is room for nine of these twenty-four requests a quarter.",
   },
   "team-topology": {
     Drawing: TeamDrawing,
-    finding: "Integration looks after eight systems, and every other team waits on it.",
+    finding: "Integration looks after eight systems, twice what is comfortable for one team.",
   },
   cadence: {
     Drawing: CadenceDrawing,

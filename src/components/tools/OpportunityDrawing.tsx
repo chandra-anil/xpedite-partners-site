@@ -12,7 +12,7 @@ export default function OpportunityDrawing() {
           return (
             <li
               key={o.name}
-              className={`absolute flex -translate-y-1/2 items-center gap-2 ${right ? "flex-row-reverse text-right" : ""}`}
+              className={`absolute flex items-center gap-2 ${right ? "flex-row-reverse text-right" : ""}`}
               style={{ bottom: at(o.value), transform: "translateY(50%)", ...(right ? { right: at(6 - o.ease) } : { left: at(o.ease) }) }}
             >
               <span aria-hidden="true" className={`h-7 w-7 flex-shrink-0 sm:h-10 sm:w-10 ${o.first ? "bg-orange" : "bg-ink"}`} />

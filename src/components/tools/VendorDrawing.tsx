@@ -10,7 +10,7 @@ function Vendor({ name }: { name: string }) {
   );
 }
 
-function Gap({ handover }: { handover: Handover }) {
+function Gap({ handover, between }: { handover: Handover; between: [string, string] }) {
   const { name, owner } = handover;
   return (
     <div
@@ -19,6 +19,7 @@ function Gap({ handover }: { handover: Handover }) {
       }`}
     >
       <span className="font-semibold">{name}</span>
+      <span className="sr-only">, between {between.join(" and ")}: </span>
       <span>{owner ? `Owned by ${owner.toLowerCase()}` : "No owner"}</span>
     </div>
   );
@@ -29,15 +30,15 @@ export default function VendorDrawing() {
   return (
     <div className="grid grid-cols-[1fr_6.25rem_1fr] font-display sm:grid-cols-[1fr_9rem_1fr]">
       <Vendor name={vendors.topLeft} />
-      <Gap handover={handovers.top} />
+      <Gap handover={handovers.top} between={[vendors.topLeft, vendors.topRight]} />
       <Vendor name={vendors.topRight} />
 
-      <Gap handover={handovers.left} />
+      <Gap handover={handovers.left} between={[vendors.topLeft, vendors.bottomLeft]} />
       <span className="min-h-20 sm:min-h-24" />
-      <Gap handover={handovers.right} />
+      <Gap handover={handovers.right} between={[vendors.topRight, vendors.bottomRight]} />
 
       <Vendor name={vendors.bottomLeft} />
-      <Gap handover={handovers.bottom} />
+      <Gap handover={handovers.bottom} between={[vendors.bottomLeft, vendors.bottomRight]} />
       <Vendor name={vendors.bottomRight} />
     </div>
   );

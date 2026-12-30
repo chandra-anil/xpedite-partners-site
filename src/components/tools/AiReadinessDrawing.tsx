@@ -7,7 +7,9 @@ export default function AiReadinessDrawing() {
       <p className="grid grid-cols-[6.5rem_1fr] text-sm text-quiet sm:grid-cols-[11rem_1fr]">
         <span />
         <span className="pb-3" style={{ paddingLeft: `${(needed / 5) * 100}%` }}>
-          <span className="block border-l-2 border-ink pl-2 leading-tight">Enough to go past a pilot</span>
+          <span className="block border-l-2 border-ink pl-2 leading-tight">Enough to go past a pilot
+            <span className="sr-only">: level {needed} of 5</span>
+          </span>
         </span>
       </p>
       <ul>

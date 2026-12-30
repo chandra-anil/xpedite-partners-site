@@ -3,9 +3,9 @@ import Squares from "./Squares";
 
 const total = demand.channels.reduce((n, c) => n + c.count, 0);
 const answers = [
-  { name: "Do now", count: demand.now, colour: "bg-ink" },
-  { name: "Next quarter", count: demand.next, colour: "bg-orange" },
-  { name: "Say no", count: demand.no, colour: "bg-orange" },
+  { name: "Yes", count: demand.now, colour: "bg-ink" },
+  { name: "Not yet", count: demand.next, colour: "bg-orange" },
+  { name: "No", count: demand.no, colour: "bg-orange" },
 ];
 
 export default function DemandDrawing() {

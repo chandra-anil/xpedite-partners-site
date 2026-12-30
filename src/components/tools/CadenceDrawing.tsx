@@ -6,7 +6,7 @@ export default function CadenceDrawing() {
   return (
     <div className="font-display">
       <div className="grid sm:grid-cols-[9rem_1fr]">
-        <span className="hidden text-sm text-quiet sm:block">Week</span>
+        <span className="text-xs text-quiet sm:text-sm">Week</span>
         <span className="grid grid-cols-12 pb-2 text-center text-xs text-quiet sm:text-sm" aria-hidden="true">
           {weeks.map((w) => (
             <span key={w}>{w}</span>

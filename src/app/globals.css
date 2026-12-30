@@ -19,8 +19,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

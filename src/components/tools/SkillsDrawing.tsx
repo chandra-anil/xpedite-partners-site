@@ -11,7 +11,7 @@ export default function SkillsDrawing() {
               <span className="sr-only">Role</span>
             </th>
             {skills.map((s) => (
-              <th key={s} className="pb-2 text-center text-[0.625rem] font-semibold sm:text-sm">
+              <th key={s} className="pb-2 text-center text-[0.6875rem] tracking-tight font-semibold sm:text-sm">
                 {s}
               </th>
             ))}

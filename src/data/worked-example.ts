@@ -89,7 +89,10 @@ export const aiReadiness = {
   ],
 };
 
-/** Demand. One quarter of requests; `now` equals three finished a month for three months. */
+/**
+ * Demand. One quarter of requests. `now` is three finished a month for three months, which only
+ * becomes free once the work in progress is back inside the Portfolio Flow limits.
+ */
 export const demand = {
   channels: [
     { name: "Service desk", count: 8 },
@@ -140,7 +143,7 @@ export const leadership = [
   { name: "People and culture", levels: [3, 4, 4] },
 ];
 
-/** Metrics. Everything on today's dashboard, and the five worth keeping. */
+/** Metrics. The size of today's dashboard, and the five measures to use: four kept and one new. */
 export const dashboardCount = 24;
 export const metrics = [
   { name: "Lead time", watch: "Starting the clock late to look faster", tracked: true },
