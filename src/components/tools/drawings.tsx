@@ -47,7 +47,7 @@ export const drawings: Record<string, { Drawing: ComponentType; finding: string 
   },
   demand: {
     Drawing: DemandDrawing,
-    finding: "Once the testing queue clears, there is room for nine of these twenty-four requests a quarter.",
+    finding: "Once the testing queue clears, there is room for nine of these twenty-four requests this quarter.",
   },
   "team-topology": {
     Drawing: TeamDrawing,
