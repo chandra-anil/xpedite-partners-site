@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FrameworksContent from "@/components/FrameworksContent";
+import ToolsHub from "@/components/tools/ToolsHub";
 
 export const metadata = {
   title: "Delivery System Frameworks | Xpedite Partners",
@@ -22,7 +22,7 @@ export default function FrameworksPage() {
     <>
       <Header />
       <main>
-        <FrameworksContent />
+        <ToolsHub />
       </main>
       <Footer />
     </>
