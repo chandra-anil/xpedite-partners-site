@@ -50,16 +50,16 @@ src/
 │   ├── DeliveryPhilosophy.tsx        # Philosophy section
 │   ├── BannerSection.tsx             # CTA banner
 │   ├── Logo.tsx                      # SVG logo component
-│   ├── FrameworksContent.tsx         # Tools hub content (phases + cards)
+│   ├── tools/                        # Tools hub, and a drawing of each tool's result
 │   ├── ToolDetailContent.tsx         # Shared tool detail page layout
 │   ├── PathToValueContent.tsx        # PTV page content
-│   └── PtvFrameworkVisual.tsx        # Animated SVG framework visual
+│   └── PtvFrameworkVisual.tsx        # SVG framework visual
 ├── data/
-│   └── xds-tools.ts                 # Tool definitions (13 tools, used by hub + detail pages)
+│   ├── xds-tools.ts                 # Tool page copy (13 tools)
+│   ├── tool-phases.ts               # Hub phases, questions and small drawings (14 tools)
+│   └── worked-example.ts            # The made-up programme every drawing uses
 public/
 ├── images/
-│   ├── ptv-*.webp                    # PTV screenshots
-│   ├── xds-*.webp                    # XDS tool screenshots (one per tool)
 │   └── *.jpg / *.webp               # Other site images
 ```
 
@@ -79,7 +79,7 @@ public/
 | Route | Purpose | Key Component |
 |-------|---------|---------------|
 | `/` | Homepage | Multiple section components |
-| `/frameworks` | XDS tools hub — all 14 tools by phase | `FrameworksContent.tsx` |
+| `/frameworks` | XDS tools hub — all 14 tools by phase | `tools/ToolsHub.tsx` + `tool-phases.ts` |
 | `/frameworks/[slug]` | Individual tool detail | `ToolDetailContent.tsx` + `xds-tools.ts` |
 | `/frameworks/path-to-value` | Redirects (307) to `/path-to-value` | — |
 | `/path-to-value` | PTV dedicated marketing page | `PathToValueContent.tsx` |
@@ -87,8 +87,9 @@ public/
 ## Adding a New XDS Tool
 
 1. **Add tool data** to `src/data/xds-tools.ts` — follow the `XdsTool` interface
-2. **Add screenshot** to `public/images/xds-{slug}.webp` (must show output/results view, not input)
-3. **Assign to correct phase** in `FrameworksContent.tsx` phases array
+2. **Draw its result** as a component in `src/components/tools/`, with its data in `src/data/worked-example.ts`, and
+   register it with a one-sentence finding in `drawings.tsx`
+3. **Place it on the hub** in `src/data/tool-phases.ts`, with the question it answers and a small drawing (`mark`)
 4. The detail page at `/frameworks/{slug}` is generated automatically from `xds-tools.ts`
 5. Run `npm run build` to verify static generation succeeds
 
@@ -110,7 +111,9 @@ is not connected, so pushes do not deploy by themselves, and PRs get no Vercel p
 
 - **No links to actual XDS tools** — the tools run behind auth at `magic.xpeditepartners.com.au`. Marketing pages describe capabilities and invite enquiry only.
 - **Australian English** in all copy
-- **Screenshots must show output/results views**, not empty input screens
+- **Tools are shown as drawings, not screenshots.** Each draws a result the tool really produces, using the one made-up
+  programme in `worked-example.ts` (keep its numbers consistent across tools). Charcoal squares on white; orange marks only
+  the finding. Every drawing says "Illustrative example", and never names a real company
 - **No "See it in action"** as a section heading — use outcome-oriented language
 - **Avoid weak numeric claims** that could undermine tool credibility
 - **Test locally** (`npm run lint && npm run build`) before pushing; CI blocks the deploy if either fails

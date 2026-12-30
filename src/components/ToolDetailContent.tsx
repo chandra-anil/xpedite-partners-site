@@ -1,264 +1,90 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import type { XdsTool } from "@/data/xds-tools";
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+import ToolsShell from "./tools/ToolsShell";
+import { ToolFigure } from "./tools/drawings";
 
 export default function ToolDetailContent({ tool }: { tool: XdsTool }) {
   return (
-    <div className="bg-[#1a1a1a] text-white">
-      {/* Hero */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeIn}>
-            <Link
-              href="/frameworks"
-              className="inline-flex items-center gap-2 text-white/40 text-sm hover:text-[#E8632B] transition-colors mb-6"
-            >
-              ← Back to All Frameworks
-            </Link>
-            <p
-              className="text-sm font-semibold tracking-widest uppercase mb-4"
-              style={{ color: tool.phaseColour }}
-            >
-              {tool.phase} · {tool.subtitle}
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              {tool.title}
-            </h1>
-            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
-              {tool.heroDescription}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="#how-it-works"
-                className="px-8 py-3 bg-[#E8632B] text-white rounded font-semibold hover:bg-[#c5521f] transition-colors"
-              >
-                How It Works
-              </a>
-              <a
-                href="#contact"
-                className="px-8 py-3 border border-white/40 text-white rounded font-semibold hover:border-[#E8632B] hover:text-[#E8632B] transition-colors"
-              >
-                Book a Session
+    <ToolsShell>
+      <section className="px-6 pb-20 pt-28 md:pb-28 md:pt-36">
+        <div className="mx-auto max-w-6xl">
+          <Link href="/frameworks" className="tool-link text-sm text-quiet">
+            All tools
+          </Link>
+          <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[2fr_3fr]">
+            <div>
+              <h1 className="tool-heading text-4xl md:text-5xl">{tool.title}</h1>
+              <p className="mt-6 text-lg leading-relaxed text-quiet">{tool.heroDescription}</p>
+              <a href="#contact" className="tool-link mt-8 inline-block font-semibold">
+                Ask about a session
               </a>
             </div>
-          </motion.div>
+            <ToolFigure slug={tool.slug} animate />
+          </div>
         </div>
       </section>
 
-      {/* Problem / Solution */}
-      <section className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <h2 className="text-3xl font-bold mb-8 text-center">
-              {tool.problemTitle}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="p-6 bg-white/5 rounded-lg border border-white/10">
-                <p className="text-[#E8632B] font-semibold mb-3">
-                  The Problem
-                </p>
-                <ul className="text-white/60 space-y-2 text-sm leading-relaxed">
-                  {tool.problemPoints.map((p, i) => (
-                    <li key={i}>• {p}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="p-6 bg-[#E8632B]/10 rounded-lg border border-[#E8632B]/30">
-                <p className="text-[#E8632B] font-semibold mb-3">
-                  What We Do Differently
-                </p>
-                <ul className="text-white/80 space-y-2 text-sm leading-relaxed">
-                  {tool.solutionPoints.map((p, i) => (
-                    <li key={i}>• {p}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </motion.div>
+      <section className="px-6 pb-20 md:pb-28">
+        <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 border-t-2 border-ink pt-6 lg:grid-cols-[2fr_3fr]">
+          <h2 className="tool-heading text-2xl md:text-3xl">{tool.problemTitle}</h2>
+          <ul className="space-y-4 text-lg leading-relaxed">
+            {tool.problemPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Screenshot */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <div className="rounded-lg overflow-hidden border border-white/10 shadow-2xl">
-              <Image
-                src={tool.image}
-                alt={`${tool.title} — output view`}
-                width={1440}
-                height={900}
-                className="w-full h-auto"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section id="how-it-works" className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <p className="text-[#E8632B] text-sm font-semibold tracking-widest uppercase mb-4 text-center">
-              The Process
-            </p>
-            <h2 className="text-3xl font-bold mb-12 text-center">
-              From Assessment to Action Plan
-            </h2>
-            <div className="space-y-10">
-              {tool.howItWorks.map((item) => (
-                <div key={item.step} className="flex gap-6 items-start">
-                  <div className="w-10 h-10 rounded-full bg-[#E8632B] text-white flex items-center justify-center font-bold flex-shrink-0">
-                    {item.step}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-white/60 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+      <section className="px-6 pb-20 md:pb-28">
+        <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 border-t-2 border-ink pt-6 lg:grid-cols-[2fr_3fr]">
+          <h2 className="tool-heading text-2xl md:text-3xl">How a session runs</h2>
+          <ol className="space-y-8">
+            {tool.howItWorks.map((item, i) => (
+              <li key={item.title} className="grid grid-cols-[2rem_1fr]">
+                <span className="tool-heading text-lg">{i + 1}</span>
+                <div>
+                  <h3 className="tool-heading text-lg">{item.title}</h3>
+                  <p className="mt-1 leading-relaxed text-quiet">{item.description}</p>
                 </div>
-              ))}
-            </div>
-          </motion.div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Differentiators */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <h2 className="text-3xl font-bold mb-12 text-center">
-              Why This Is Different
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {tool.differentiators.map((d, i) => (
-                <div
-                  key={i}
-                  className="p-6 bg-white/5 rounded-lg border border-white/10"
-                >
-                  <h3 className="font-semibold text-[#E8632B] mb-2">
-                    {d.title}
-                  </h3>
-                  <p className="text-white/60 text-sm leading-relaxed">
-                    {d.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* What You Get */}
-      <section className="py-20 px-6 bg-[#222]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <h2 className="text-3xl font-bold mb-8 text-center">
-              What You Get
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
+      <section className="px-6 pb-20 md:pb-28">
+        <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 border-t-2 border-ink pt-6 lg:grid-cols-[2fr_3fr]">
+          <h2 className="tool-heading text-2xl md:text-3xl">What you leave with</h2>
+          <div>
+            <ul>
               {tool.outputs.map((output) => (
-                <span
-                  key={output}
-                  className="px-5 py-2 bg-white/5 border border-white/10 rounded text-sm text-white/80"
-                >
+                <li key={output} className="border-b border-stone py-3 text-lg first:pt-0">
                   {output}
-                </span>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+            <p className="mt-6 leading-relaxed text-quiet">Most useful to: {tool.audience.join(", ")}.</p>
+          </div>
         </div>
       </section>
 
-      {/* Who It's For */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <h2 className="text-3xl font-bold mb-8">Who This Is For</h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              {tool.audience.map((role) => (
-                <span
-                  key={role}
-                  className="px-5 py-2 bg-white/5 border border-white/10 rounded text-sm text-white/80"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section id="contact" className="py-20 px-6 bg-[#222]">
-        <div className="max-w-2xl mx-auto text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-          >
-            <h2 className="text-3xl font-bold mb-4">
-              Ready to Get Started?
-            </h2>
-            <p className="text-white/60 mb-8 leading-relaxed">
-              Each framework session is facilitated by an experienced delivery
-              consultant who configures the tool to your context and walks you
-              through the results.
+      <section id="contact" className="bg-ink px-6 py-20 text-white md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <h2 className="tool-heading text-3xl md:text-4xl">See what it finds in your organisation</h2>
+          <div>
+            <p className="max-w-prose text-lg leading-relaxed text-white/75">
+              An experienced delivery consultant sets the tool up for your situation, runs the session with you and
+              talks through the result.
             </p>
             <a
-              href={`mailto:info@xpeditepartners.com.au?subject=${encodeURIComponent(tool.title)}%20—%20Enquiry`}
-              className="inline-block px-10 py-4 bg-[#E8632B] text-white rounded font-semibold text-lg hover:bg-[#c5521f] transition-colors"
+              href={`mailto:info@xpeditepartners.com.au?subject=${encodeURIComponent(`${tool.title} enquiry`)}`}
+              className="mt-8 inline-block bg-white px-7 py-3.5 font-semibold text-ink hover:bg-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Get in Touch
+              Email us about a session
             </a>
-            <p className="text-white/30 text-xs mt-4">
-              info@xpeditepartners.com.au
-            </p>
-          </motion.div>
+          </div>
         </div>
       </section>
-    </div>
+    </ToolsShell>
   );
 }

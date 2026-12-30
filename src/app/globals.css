@@ -11,12 +11,18 @@
   --color-beige-light: #FEF5EC;
   --color-dark: #1a1a1a;
   --color-dark-card: #2a2a2a;
+  --color-ink: #1a1a1a;
+  --color-quiet: #595959;
+  --color-stone: #D6D4CF;
+  --font-display: var(--font-archivo);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -87,4 +93,48 @@ body {
 
 .animate-ken-burns {
   animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+/* Tools section: headings, links and the one-off build of a page's main drawing */
+.tool-heading {
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-stretch: 110%;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.tool-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.tool-link:hover {
+  text-decoration-color: #E8632B;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool-animate .tool-block {
+    animation: toolBlock 0.35s ease-out backwards;
+  }
+
+  .tool-animate .tool-slide {
+    transform-origin: right;
+    animation: toolSlide 0.5s ease-out backwards;
+  }
+}
+
+@keyframes toolBlock {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes toolSlide {
+  from {
+    transform: scaleX(0);
+  }
 }
